@@ -2,22 +2,37 @@
 
 Proyecto didáctico SENA ADSO · Autora: Laura Valencia Valencia
 
-Estructura: `backend` (Express + MySQL + bcrypt + JWT), `frontend` (React + Vite) y `sql` (base de datos).
+Tienda en línea de bicicletas y accesorios de ciclismo. Estructura: `backend` (Express + MySQL + bcrypt + JWT), `frontend` (React + Vite) y `sql` (base de datos).
+
+## Funciones principales
+- **Inicio:** bienvenida con botón "Revisa nuestro catálogo".
+- **Catálogo:** categorías con foto y listado de productos con buscador y orden por precio.
+- **Cliente:** registro, inicio de sesión, carrito, pago simulado y "Mis pedidos".
+- **Administrador:** gestión de productos y usuarios, y dashboard de ventas.
+- **Asesor:** botón de WhatsApp para hablar con un asesor.
+
+## Requisitos
+- Node.js (versión 18 o superior)
+- MySQL Server y MySQL Workbench
 
 ## Pasos para ver la aplicación funcionando
 
-1. **Base de datos (fase 1: solo el esquema).** Abre MySQL Workbench, ejecuta `sql/01_esquema.sql`. Se crea la base `bikestore` con sus 8 tablas vacías.
-   Más adelante (fase 2) ejecuta `sql/02_semilla.sql` para cargar categorías y productos de ejemplo.
+1. **Base de datos.** Abre MySQL Workbench y ejecuta, en este orden y una sola vez cada uno:
+   1. `sql/01_esquema.sql`: crea la base `bikestore` con sus 8 tablas vacías.
+   2. `sql/02_semilla.sql`: carga las categorías y los primeros productos.
+   3. `sql/03_imagenes_y_productos.sql`: asigna las fotos y completa los 24 productos.
+
+   ⚠️ `01_esquema.sql` borra las tablas si ya existen. No lo ejecutes de nuevo si ya tienes datos.
 2. **Backend.** En una terminal:
    ```
    cd backend
    npm install
    ```
-   Abre el archivo `.env` y cambia `DB_PASSWORD` por la clave de tu MySQL. Luego:
+   Crea el archivo `.env` copiando `.env.example` y cambia `DB_PASSWORD` por la clave de tu MySQL. Luego:
    ```
-   npm run dev
+   npm start
    ```
-   Debe decir: `Bike Store API ejecutándose en http://localhost:4000` y crear el administrador.
+   Debe decir: `Bike Store API ejecutándose en http://localhost:4000` y crear el administrador. (Para desarrollo con reinicio automático se puede usar `npm run dev`.)
 3. **Frontend.** En otra terminal:
    ```
    cd frontend
@@ -26,10 +41,10 @@ Estructura: `backend` (Express + MySQL + bcrypt + JWT), `frontend` (React + Vite
    ```
    Abre http://localhost:5173
 
-El administrador se crea solo al iniciar el backend (con los datos de `backend/.env`). Con el esquema vacío, el administrador puede crear categorías y productos desde el panel.
+Las fotos del catálogo están en `backend/uploads/catalogo` y las sirve el backend, por eso debe estar encendido para que se vean.
 
 ## Usuarios de prueba
-- Administrador: `admin@bikestore.com` / `Admin12345` (se puede cambiar en `backend/.env`)
+- Administrador: `admin@bikestore.com` / `Admin12345` (se crea solo al iniciar el backend; se puede cambiar en `backend/.env`)
 - Cliente: crea uno desde "Ingresar → Regístrate".
 
 ## Pago simulado
